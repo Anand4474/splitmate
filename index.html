@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitMate - Simplifying Group Expenses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            transition: all 0.3s ease;
+        }
+        .input-error {
+            border-color: #f87171;
+        }
+        .form-switch {
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
+        .btn-primary {
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="md:flex">
+            <!-- Left Side - Branding Area -->
+            <div class="md:w-1/2 bg-gradient-to-br from-blue-500 to-indigo-600 p-10 text-white flex flex-col justify-center items-center text-center">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b47d6f6-2423-4309-966f-8f5203d2d79b.png" alt="SplitMate logo featuring a stylized wallet icon with sharing arrows and modern blue color scheme" class="h-24 w-24 mb-6 rounded-lg">
+                <h1 class="text-3xl font-bold mb-4">SplitMate</h1>
+                <p class="text-blue-100 mb-8">The smart way to split expenses with friends, roommates, and groups.</p>
+                
+                <ul class="space-y-3 text-left text-blue-100">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-1 mr-2 text-green-300"></i>
+                        <span>Track shared expenses effortlessly</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-1 mr-2 text-green-300"></i>
+                        <span>Settle up with one click</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle mt-1 mr-2 text-green-300"></i>
+                        <span>No more awkward money talks</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Side - Auth Forms -->
+            <div class="md:w-1/2 p-10 relative overflow-hidden">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-5">
+                    <div class="absolute inset-0 bg-indigo(100-500) opacity-20" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik0yNTYgNDQ4Yy0xMDYgMC0xOTItODYtMTkyLTE5MlMxNTAgNjQgMjU2IDY0czE5MiA4NiAxOTIgMTkyLTg2IDE5Mi0xOTIgMTkyem0wLTM2MGMtOTIuOCAwLTE2OCA3NS4yLTE2OCAxNjhzNzUuMiAxNjggMTY4IDE2OCAxNjgtNzUuMiAxNjgtMTY4LTc1LjItMTY4LTE2OC0xNjh6Ii8+PC9zdmc+');"></div>
+                </div>
+                
+                <!-- Forms Container -->
+                <div class="relative z-10">
+                    <!-- Tabs -->
+                    <div class="flex mb-8 border-b border-gray-200">
+                        <button id="login-tab" class="tab-btn py-2 px-4 font-medium text-indigo-600 border-b-2 border-indigo-600">User Login</button>
+                        <button id="signup-tab" class="tab-btn py-2 px-4 font-medium text-gray-500 hover:text-indigo-500">User/Admin Signup</button>
+                    </div>
+                    
+                    <!-- Login Form (default visible) -->
+                    <form id="login-form" class="auth-container">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="login-username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                                <input type="text" id="login-username" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <p id="login-username-error" class="mt-1 text-sm text-red-600 hidden">Please enter a username</p>
+                            </div>
+                            
+                            <div>
+                                <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="login-email" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <p id="login-email-error" class="mt-1 text-sm text-red-600 hidden">Please enter a valid email</p>
+                            </div>
+                            
+                            <div>
+                                <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <div class="relative">
+                                    <input type="password" id="login-password" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-indigo-600">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <p id="login-password-error" class="mt-1 text-sm text-red-600 hidden">Password must be at least 6 characters</p>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="remember-me" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                                </div>
+                                <button type="button" id="forgot-password-btn" class="text-sm text-indigo-600 hover:text-indigo-500">Forgot password?</button>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 font-medium">
+                                Sign In
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Sign Up Form (hidden by default) -->
+                    <form id="signup-form" class="auth-container hidden">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="signup-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                <input type="text" id="signup-name" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <p id="signup-name-error" class="mt-1 text-sm text-red-600 hidden">Please enter your name</p>
+                            </div>
+                            
+                            <div>
+                                <label for="signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="signup-email" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <p id="signup-email-error" class="mt-1 text-sm text-red-600 hidden">Please enter a valid email</p>
+                            </div>
+                            
+                            <div>
+                                <label for="signup-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <div class="relative">
+                                    <input type="password" id="signup-password" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-indigo-600">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-1 text-xs text-gray-500">
+                                    Password must be at least 6 characters with a number or special character
+                                </div>
+                                <p id="signup-password-error" class="mt-1 text-sm text-red-600 hidden"></p>
+                            </div>
+                            
+                            <div>
+                                <label for="signup-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                                <input type="password" id="signup-confirm-password" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <p id="signup-confirm-error" class="mt-1 text-sm text-red-600 hidden">Passwords don't match</p>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
+                                <div class="flex space-x-4">
+                                    <div class="flex items-center">
+                                        <input id="user-type-regular" name="user-type" type="radio" value="user" checked class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                                        <label for="user-type-regular" class="ml-2 block text-sm text-gray-700">Regular User</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="user-type-admin" name="user-type" type="radio" value="admin" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                                        <label for="user-type-admin" class="ml-2 block text-sm text-gray-700">Admin</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="admin-code-container" class="hidden">
+                                <label for="admin-code" class="block text-sm font-medium text-gray-700 mb-1">Admin Verification Code</label>
+                                <div class="relative">
+                                    <input type="password" id="admin-code" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-indigo-600">
+                                        <i class="far fa-eye"></i>
+                                    </button>
+                                </div>
+                                <p id="admin-code-error" class="mt-1 text-sm text-red-600 hidden">Invalid admin code</p>
+                                <div class="text-xs text-gray-500 mt-1">Default admin code: ADMIN123</div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 font-medium mt-4">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Forgot Password Form (hidden by default) -->
+                    <form id="forgot-password-form" class="auth-container hidden">
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-gray-800">Reset Password</h3>
+                            <p class="text-sm text-gray-600">Enter your email and we'll send you a link to reset your password.</p>
+                            
+                            <div>
+                                <label for="reset-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="reset-email" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <p id="reset-email-error" class="mt-1 text-sm text-red-600 hidden">Please enter a valid email</p>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 font-medium">
+                                Send Reset Link
+                            </button>
+                            <div class="text-center">
+                                <button type="button" id="back-to-login" class="text-sm text-indigo-600 hover:text-indigo-500">Back to Sign In</button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Success Message (hidden by default) -->
+                    <div id="success-message" class="auth-container hidden">
+                        <div class="text-center py-8">
+                            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-2" id="success-title">Success!</h3>
+                            <p class="text-sm text-gray-500" id="success-text">
+                                Your account has been created successfully. Check your email to verify your account.
+                            </p>
+                            <div class="mt-6">
+                                <button id="continue-btn" type="button" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Continue to Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Divider -->
+                    <div class="mt-8">
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center">
+                                <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative flex justify-center text-sm">
+                                <span class="px-2 bg-white text-gray-500"> Or continue with </span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <button type="button" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                <i class="fab fa-google text-red-500"></i>
+                                <span class="ml-2">Google</span>
+                            </button>
+                            <button type="button" class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                <i class="fab fa-facebook-f text-blue-600"></i>
+                                <span class="ml-2">Facebook</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching
+            const loginTab = document.getElementById('login-tab');
+            const signupTab = document.getElementById('signup-tab');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const forgotPasswordForm = document.getElementById('forgot-password-form');
+            const successMessage = document.getElementById('success-message');
+            const forgotPasswordBtn = document.getElementById('forgot-password-btn');
+            const backToLogin = document.getElementById('back-to-login');
+            const continueBtn = document.getElementById('continue-btn');
+            
+            // Toggle between login and signup forms
+            loginTab.addEventListener('click', () => {
+                loginTab.classList.add('border-indigo-600', 'text-indigo-600');
+                loginTab.classList.remove('text-gray-500');
+                signupTab.classList.add('text-gray-500');
+                signupTab.classList.remove('border-indigo-600', 'text-indigo-600');
+                
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                forgotPasswordForm.classList.add('hidden');
+                successMessage.classList.add('hidden');
+            });
+            
+            signupTab.addEventListener('click', () => {
+                signupTab.classList.add('border-indigo-600', 'text-indigo-600');
+                signupTab.classList.remove('text-gray-500');
+                loginTab.classList.add('text-gray-500');
+                loginTab.classList.remove('border-indigo-600', 'text-indigo-600');
+                
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                forgotPasswordForm.classList.add('hidden');
+                successMessage.classList.add('hidden');
+            });
+            
+            // Forgot password flow
+            forgotPasswordBtn.addEventListener('click', () => {
+                loginForm.classList.add('hidden');
+                signupForm.classList.add('hidden');
+                forgotPasswordForm.classList.remove('hidden');
+                successMessage.classList.add('hidden');
+                
+                loginTab.classList.remove('border-indigo-600');
+                loginTab.classList.add('text-gray-500');
+                signupTab.classList.add('text-gray-500');
+            });
+            
+            backToLogin.addEventListener('click', () => {
+                forgotPasswordForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                
+                loginTab.classList.add('border-indigo-600', 'text-indigo-600');
+                loginTab.classList.remove('text-gray-500');
+            });
+            
+            continueBtn.addEventListener('click', () => {
+                // Simulate redirect to dashboard
+                alert('Redirecting to dashboard...');
+                // In a real app, would be window.location.href = '/dashboard';
+            });
+            
+            // Admin/user type toggle
+            document.querySelectorAll('input[name="user-type"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const adminCodeContainer = document.getElementById('admin-code-container');
+                    if (this.value === 'admin') {
+                        adminCodeContainer.classList.remove('hidden');
+                    } else {
+                        adminCodeContainer.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Toggle password visibility
+            document.querySelectorAll('.fa-eye').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    const input = this.closest('div').querySelector('input');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        this.classList.replace('fa-eye', 'fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        this.classList.replace('fa-eye-slash', 'fa-eye');
+                    }
+                });
+            });
+            
+            // Form validation and submission
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                let isValid = true;
+                
+                // Simple validation
+                if (!email.includes('@') || !email.includes('.')) {
+                    document.getElementById('login-email-error').classList.remove('hidden');
+                    document.getElementById('login-email').classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('login-email-error').classList.add('hidden');
+                    document.getElementById('login-email').classList.remove('input-error');
+                }
+                
+                if (password.length < 6) {
+                    document.getElementById('login-password-error').classList.remove('hidden');
+                    document.getElementById('login-password').classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('login-password-error').classList.add('hidden');
+                    document.getElementById('login-password').classList.remove('input-error');
+                }
+                
+                // Additional validation for admin
+                if (isValid && document.getElementById('user-type-admin').checked) {
+                    const adminCode = document.getElementById('admin-code').value;
+                    if (adminCode !== "ADMIN123") { // Replace with real verification
+                        document.getElementById('admin-code-error').classList.remove('hidden');
+                        document.getElementById('admin-code').classList.add('input-error');
+                        isValid = false;
+                    } else {
+                        document.getElementById('admin-code-error').classList.add('hidden');
+                        document.getElementById('admin-code').classList.remove('input-error');
+                    }
+                }
+
+                if (isValid) {
+                    const isAdmin = document.getElementById('user-type-admin').checked;
+                    // Simulate API call with isAdmin flag
+                    setTimeout(() => {
+                        this.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+                        document.getElementById('success-title').textContent = 'Login Successful!';
+                        document.getElementById('success-text').textContent = 'Redirecting you to your dashboard...';
+                        
+                        // In a real app, this would be a redirect after API response
+                        setTimeout(() => alert('Login successful! Redirecting to dashboard...'), 1000);
+                    }, 800);
+                }
+            });
+            
+            document.getElementById('signup-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm-password').value;
+                let isValid = true;
+                
+                // Validation
+                if (!name) {
+                    document.getElementById('signup-name-error').classList.remove('hidden');
+                    document.getElementById('signup-name').classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('signup-name-error').classList.add('hidden');
+                    document.getElementById('signup-name').classList.remove('input-error');
+                }
+                
+                if (!email.includes('@') || !email.includes('.')) {
+                    document.getElementById('signup-email-error').classList.remove('hidden');
+                    document.getElementById('signup-email').classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('signup-email-error').classList.add('hidden');
+                    document.getElementById('signup-email').classList.remove('input-error');
+                }
+                
+                if (password.length < 6 || !/\d/.test(password) && !/[!@#$%^&*]/.test(password)) {
+                    document.getElementById('signup-password-error').textContent = 'Password must be at least 6 characters with a number or special character';
+                    document.getElementById('signup-password-error').classList.remove('hidden');
+                    document.getElementById('signup-password').classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('signup-password-error').classList.add('hidden');
+                    document.getElementById('signup-password').classList.remove('input-error');
+                }
+                
+                if (password !== confirmPassword) {
+                    document.getElementById('signup-confirm-error').classList.remove('hidden');
+                    document.getElementById('signup-confirm-password').classList.add('input-error');
+                    isValid = false;
+                } else {
+                    document.getElementById('signup-confirm-error').classList.add('hidden');
+                    document.getElementById('signup-confirm-password').classList.remove('input-error');
+                }
+                
+                if (isValid) {
+                    // Simulate API call
+                    setTimeout(() => {
+                        this.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+                        
+                        // In a real app, would be a proper redirect after successful signup
+                        setTimeout(() => alert('Account created! Please check your email to verify.'), 1000);
+                    }, 800);
+                }
+            });
+            
+            document.getElementById('forgot-password-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('reset-email').value;
+                
+                if (!email.includes('@') || !email.includes('.')) {
+                    document.getElementById('reset-email-error').classList.remove('hidden');
+                    document.getElementById('reset-email').classList.add('input-error');
+                } else {
+                    document.getElementById('reset-email-error').classList.add('hidden');
+                    document.getElementById('reset-email').classList.remove('input-error');
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        this.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+                        document.getElementById('success-title').textContent = 'Reset Email Sent!';
+                        document.getElementById('success-text').textContent = 'Check your email for a link to reset your password.';
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
